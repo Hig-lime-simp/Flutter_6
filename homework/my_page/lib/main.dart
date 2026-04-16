@@ -1,5 +1,19 @@
 import 'package:flutter/material.dart';
+import 'backgroud.dart';
 
 void main() {
-  // runApp(MaterialApp(MyBackground()));
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Stack(
+          children: [
+            const MyBackground(),
+
+            Column(children: []),
+          ],
+        ),
+      ),
+    ),
+  );
 }
