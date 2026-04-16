@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 import 'package:slot_machine_app/slot_row.dart';
+import 'sound_service.dart';
 
 class SlotMachine
     extends StatefulWidget {
@@ -14,6 +15,8 @@ class SlotMachine
 class _SlotMachineState
     extends State<SlotMachine> {
   final _random = Random();
+  bool _isMuted = false;
+  bool _backgroundStarted = false;
   final _symbols = [
     'assets/images/cherry.png',
     'assets/images/lemon.png',
@@ -57,10 +60,10 @@ class _SlotMachineState
   Future<void> _spin() async {
     if (_coins <= 0 || _isSpinning)
       return;
-
+    SoundService.playClick();
     setState(() {
       _isSpinning = true;
-      _message = '';
+      _message = "";
     });
 
     final result1 = await _spinReel(
@@ -91,17 +94,33 @@ class _SlotMachineState
           _coins += 10;
           _message =
               'ДЖЕКПОТ! 🎰🎰🎰 +10 монет';
+          SoundService.playJackpot();
         } else {
           _coins += 3;
           _message =
               'Победа! 🎉🎉🎉 +3 монеты';
+          SoundService.playWin();
         }
       } else {
         _coins -= 1;
         _message =
             'Попробуй ещё раз 😔 -1 монета';
+        SoundService.playLose();
       }
     });
+    @override
+    void initState() {
+      super.initState();
+      SoundService.playBackground();
+      _backgroundStarted = true;
+    }
+
+    void _toggleMute() {
+      SoundService.toggleMute();
+      setState(() {
+        _isMuted = SoundService.isMuted;
+      });
+    }
   }
 
   void _reset() {
@@ -136,6 +155,31 @@ class _SlotMachineState
           mainAxisAlignment:
               MainAxisAlignment.center,
           children: [
+            Align(
+              alignment:
+                  Alignment.topRight,
+              child: Padding(
+                padding:
+                    const EdgeInsets
+                        .only(
+                        right: 16,
+                        top: 8),
+                child: IconButton(
+                  onPressed:
+                      SoundService
+                          .toggleMute,
+                  icon: Icon(
+                    _isMuted
+                        ? Icons
+                            .volume_off
+                        : Icons
+                            .volume_up,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+              ),
+            ),
             Text(
               '💰 Монеты: $_coins',
               style: const TextStyle(
