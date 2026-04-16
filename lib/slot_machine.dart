@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
+import 'package:slot_machine_app/slot_row.dart';
 
 class SlotMachine
     extends StatefulWidget {
@@ -89,23 +90,10 @@ class _SlotMachineState
             ),
           ),
           const SizedBox(height: 40),
-          Row(
-            mainAxisAlignment:
-                MainAxisAlignment
-                    .center,
-            children: [
-              Image.asset(_slot1,
-                  width: 100,
-                  height: 100),
-              const SizedBox(width: 16),
-              Image.asset(_slot2,
-                  width: 100,
-                  height: 100),
-              const SizedBox(width: 16),
-              Image.asset(_slot3,
-                  width: 100,
-                  height: 100),
-            ],
+          SlotRow(
+            slot1: _slot1,
+            slot2: _slot2,
+            slot3: _slot3,
           ),
           const SizedBox(height: 24),
           Text(
