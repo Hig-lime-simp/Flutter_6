@@ -1,17 +1,43 @@
-# slot_machine
+# Лабораторная работа №6. Flutter: StatefulWidget и анимация
 
-A new Flutter project.
+**Студент:** Грошев Никита Андреевич  
+**Группа:** ИСП 232  
+**Дата сдачи:** 16.04.2026  
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Что изучил в ходе работы
 
-A few resources to get you started if this is your first Flutter project:
+- Создавать **StatefulWidget** для управления состоянием приложения (слот-машина с монетами и вращением барабанов).
+- Реализовывать **асинхронные операции** с помощью `Future` и `await` для анимации вращения барабанов.
+- Использовать **анимированные виджеты** (`AnimatedOpacity`, `AnimatedSwitcher`) для плавной смены интерфейса.
+- Добавлять **логику блокировки UI** во время выполнения анимации (флаг `_isSpinning`).
+- Работать с **генерацией случайных чисел** (`dart:math`) для имитации случайного выпадения символов.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Скриншот финального приложения
+
+![Слот-машина](img\step4_gROSHEV.png)
+
+---
+
+## Ссылка на репозиторий
+
+[https://github.com/Hig-lime-simp/Flutter_6](https://github.com/Hig-lime-simp/Flutter_6)
+
+---
+
+## Инструкция по запуску
+
+1. Склонировать репозиторий:  
+   `git clone https://github.com/Hig-lime-simp/Flutter_6.git`
+
+2. Перейти в папку проекта:  
+   `cd Flutter_Lab6`
+
+3. Установить зависимости:  
+   `flutter pub get`
+
+4. Запустить приложение в Chrome:  
+   `flutter run -d chrome`
